@@ -9,7 +9,7 @@ export default function Navbar() {
 
   return (
     <header className="nav-wrap">
-      <nav className="nav container">
+      <nav className="nav container sticky">
         <Link href="/" className="brand">
           Сладка Галактика ✦
         </Link>

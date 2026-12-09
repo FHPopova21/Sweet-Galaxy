@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { gsap } from "gsap";
 import { useGSAP } from "@gsap/react";
-import GrabDessert from "./GrabDessert";
+import VerticalDessertWheel from "./VerticalDessertWheel";
 
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
@@ -14,9 +14,9 @@ export default function Hero() {
       if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       gsap.from(".hero-appear", {
         opacity: 0,
-        y: 28,
-        duration: 0.85,
-        stagger: 0.13,
+        y: 22,
+        duration: 0.8,
+        stagger: 0.1,
         ease: "power2.out",
       });
     },
@@ -24,12 +24,12 @@ export default function Hero() {
   );
 
   return (
-    <section id="home" className="hero" ref={root}>
+    <section className="hero hero-vertical" ref={root}>
       <div className="glow glow-a" />
       <div className="glow glow-b" />
       <div className="glow glow-c" />
-      <div className="container hero-body">
-        <div className="hero-copy">
+      <div className="container hero-body hero-body--wheel">
+        <div className="hero-copy hero-copy--wheel">
           <span className="eyebrow hero-appear">✦ Приготвени с любов</span>
           <h1 className="hero-appear">
             Десерти от
@@ -45,7 +45,7 @@ export default function Hero() {
             Разгледай десертите
           </Link>
         </div>
-        <GrabDessert />
+        <VerticalDessertWheel />
       </div>
     </section>
   );

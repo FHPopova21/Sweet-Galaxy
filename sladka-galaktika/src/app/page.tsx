@@ -1,14 +1,10 @@
 import Link from "next/link";
 import { cacheLife } from "next/cache";
-import {
-  ArrowUpRight,
-  CalendarCheck2,
-  CakeSlice,
-  ClipboardCheck,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import ProductCarousel from "@/components/ProductCarousel";
+import HowItWorksSection from "@/components/HowItWorksSection";
 
 async function getCurrentYear() {
   "use cache";
@@ -19,7 +15,7 @@ async function getCurrentYear() {
 export default async function Home() {
   return (
     <>
-      <div className="top-shell">
+      <div id="home" className="top-shell">
         <Navbar />
         <Hero />
       </div>
@@ -36,37 +32,7 @@ export default async function Home() {
             </Link>
           </div>
         </section>
-        <section id="about" className="about-section">
-          <div className="container">
-            <span className="eyebrow">✦ ЗА НАШИТЕ ПАРТНЬОРИ</span>
-            <h2>Малко сладост за твоя бизнес</h2>
-            <p>
-              Приготвяме десерти по предварителна заявка за кафенета и
-              заведения.
-            </p>
-            <div className="steps">
-              <article>
-                <CakeSlice />
-                <strong>01 · Избери</strong>
-                <span>
-                  Разгледай десертите и избери предложения за твоето заведение.
-                </span>
-              </article>
-              <article>
-                <CalendarCheck2 />
-                <strong>02 · Заяви</strong>
-                <span>Изпрати желаните количества и дата за изпълнение.</span>
-              </article>
-              <article>
-                <ClipboardCheck />
-                <strong>03 · Потвърди</strong>
-                <span>
-                  След уточнение на наличния капацитет получаваш потвърждение.
-                </span>
-              </article>
-            </div>
-          </div>
-        </section>
+        <HowItWorksSection />
         <section id="partners" className="partners-section">
           <div className="container partners-inner">
             <div>

@@ -70,6 +70,9 @@ export const desserts: Dessert[] = [
     name: "Орехова торта",
     ingredients: ["орехови блатове", "млечен крем", "орехи", "масло", "захар"],
     category: "Десерти в чашка",
+    image: "/images/desserts/orehova-torta.png",
+    featured: true,
+    description: "Орехови блатове с нежен млечен крем и хрупкави орехи.",
   },
   {
     slug: "cheesecake",
@@ -82,7 +85,10 @@ export const desserts: Dessert[] = [
       "захар",
       "плодова заливка",
     ],
+    image: "/images/desserts/cheesecake.png",
     category: "Десерти в чашка",
+    featured: true,
+    description: "Бисквитена основа, крема сирене и свежа плодова заливка.",
   },
   {
     slug: "bounty",
@@ -162,6 +168,6 @@ export const desserts: Dessert[] = [
   },
 ];
 
-export const featured = ["ferero", "medena-torta", "cherveno-kadife"].map(
+export const featured = ["ferero", "orehova-torta", "cheesecake"].map(
   (slug) => desserts.find((d) => d.slug === slug)!
 );
