@@ -1,0 +1,167 @@
+export type Dessert = {
+  slug: string;
+  name: string;
+  ingredients?: string[];
+  image?: string;
+  featured?: boolean;
+  new?: boolean;
+  category: "Домашни класики" | "Десерти в чашка" | "Нови предложения";
+  description?: string;
+};
+
+export const desserts: Dessert[] = [
+  {
+    slug: "mlyako-s-oriz",
+    name: "Мляко с ориз",
+    ingredients: ["ориз", "прясно мляко", "захар", "ванилия", "канела"],
+    category: "Домашни класики",
+  },
+  {
+    slug: "makaroni-na-furna",
+    name: "Макарони на фурна",
+    ingredients: ["макарони", "прясно мляко", "яйца", "захар", "сирене"],
+    category: "Домашни класики",
+  },
+  {
+    slug: "arabsko-revane",
+    name: "Арабско реване",
+    ingredients: ["грис", "яйца", "захар", "кисело мляко", "сироп"],
+    category: "Домашни класики",
+  },
+  {
+    slug: "biskvitena-torta",
+    name: "Бисквитена торта",
+    ingredients: [
+      "бисквити",
+      "прясно мляко",
+      "масло",
+      "захар",
+      "ванилов крем",
+      "какао",
+    ],
+    category: "Десерти в чашка",
+  },
+  {
+    slug: "cherveno-kadife",
+    name: "Червено кадифе",
+    ingredients: [
+      "какаов блат",
+      "крема сирене",
+      "масло",
+      "пудра захар",
+      "ванилия",
+    ],
+    category: "Десерти в чашка",
+    image: "/images/desserts/cherveno-kadife.png",
+    featured: true,
+    description: "Нежни пластове какаов блат и крема сирене.",
+  },
+  {
+    slug: "medena-torta",
+    name: "Медена торта",
+    ingredients: ["медени блатове", "млечен крем", "заквасена сметана", "мед"],
+    category: "Десерти в чашка",
+    image: "/images/desserts/medena-torta.png",
+    featured: true,
+    description: "Медени блатове с нежен млечен крем.",
+  },
+  {
+    slug: "orehova-torta",
+    name: "Орехова торта",
+    ingredients: ["орехови блатове", "млечен крем", "орехи", "масло", "захар"],
+    category: "Десерти в чашка",
+  },
+  {
+    slug: "cheesecake",
+    name: "Чийзкейк",
+    ingredients: [
+      "бисквити",
+      "масло",
+      "крема сирене",
+      "сметана",
+      "захар",
+      "плодова заливка",
+    ],
+    category: "Десерти в чашка",
+  },
+  {
+    slug: "bounty",
+    name: "Баунти",
+    ingredients: [
+      "кокосови стърготини",
+      "прясно мляко",
+      "захар",
+      "масло",
+      "шоколад",
+    ],
+    category: "Десерти в чашка",
+  },
+  {
+    slug: "mars",
+    name: "Марс",
+    ingredients: ["шоколадов блат", "карамел", "млечен крем", "шоколад"],
+    category: "Десерти в чашка",
+  },
+  {
+    slug: "snickers",
+    name: "Сникърс",
+    ingredients: ["шоколадов блат", "карамел", "фъстъци", "шоколадов крем"],
+    category: "Десерти в чашка",
+  },
+  {
+    slug: "rafaelo",
+    name: "Рафаело",
+    ingredients: [
+      "кокосови стърготини",
+      "бял шоколад",
+      "сметана",
+      "бадеми",
+      "ванилов крем",
+    ],
+    category: "Десерти в чашка",
+  },
+  {
+    slug: "ferero",
+    name: "Фереро",
+    ingredients: [
+      "шоколадов крем",
+      "лешници",
+      "какаов блат",
+      "шоколад",
+      "вафлени кори",
+    ],
+    category: "Десерти в чашка",
+    image: "/images/desserts/ferero.png",
+    featured: true,
+    description:
+      "Шоколадов крем, ароматни лешници, какаов блат и хрупкави вафлени кори.",
+  },
+  {
+    slug: "cheesecake-karamelena-yabalka",
+    name: "Чийзкейк карамелена ябълка",
+    category: "Нови предложения",
+    new: true,
+  },
+  {
+    slug: "malinovo-bounty",
+    name: "Малиново баунти",
+    category: "Нови предложения",
+    new: true,
+  },
+  {
+    slug: "shokoladova-cheresha",
+    name: "Шоколадова череша",
+    category: "Нови предложения",
+    new: true,
+  },
+  {
+    slug: "yabalkovo-tiramisu",
+    name: "Ябълково тирамису",
+    category: "Нови предложения",
+    new: true,
+  },
+];
+
+export const featured = ["ferero", "medena-torta", "cherveno-kadife"].map(
+  (slug) => desserts.find((d) => d.slug === slug)!
+);

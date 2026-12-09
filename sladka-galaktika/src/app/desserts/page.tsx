@@ -1,0 +1,62 @@
+import Link from "next/link";
+import Image from "next/image";
+import Navbar from "@/components/Navbar";
+import { desserts } from "@/data/desserts";
+
+export default function DessertsPage() {
+  return (
+    <>
+      <div className="inner-nav">
+        <Navbar />
+      </div>
+      <main className="catalog-page container">
+        <span className="eyebrow">✦ КАТАЛОГ</span>
+        <h1>Нашите десерти</h1>
+        <p>
+          Разгледай всички предложения на Сладка Галактика. За количества и
+          срокове се свържи с нас.
+        </p>
+        {(
+          [
+            "Десерти в чашка",
+            "Домашни класики",
+            "Нови предложения",
+          ] as const
+        ).map((cat) => (
+          <section key={cat} className="catalog-section">
+            <h2>{cat}</h2>
+            <div className="dessert-grid">
+              {desserts
+                .filter((d) => d.category === cat)
+                .map((d) => (
+                  <Link
+                    className="dessert-card"
+                    key={d.slug}
+                    href={`/desserts/${d.slug}`}
+                  >
+                    <div className="dessert-card-image">
+                      {d.image ? (
+                        <Image
+                          src={d.image}
+                          alt={d.name}
+                          fill
+                          sizes="(max-width: 650px) 90vw, 300px"
+                          style={{ objectFit: "contain" }}
+                        />
+                      ) : (
+                        <span>✦</span>
+                      )}
+                    </div>
+                    <h3>{d.name}</h3>
+                    <span>
+                      {d.new ? "Ново предложение" : "Виж съставките"} ↗
+                    </span>
+                  </Link>
+                ))}
+            </div>
+          </section>
+        ))}
+      </main>
+    </>
+  );
+}
