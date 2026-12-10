@@ -265,15 +265,123 @@ h3,
 
 .wheel-glow {
   position: absolute;
-  width: 86%;
+  width: 92%;
   aspect-ratio: 1;
-  left: 41%;
+  left: 39%;
   top: 50%;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   pointer-events: none;
-  background: radial-gradient(circle, #fff4eadb 0%, #fff4ea68 38%, transparent 73%);
-  filter: blur(24px);
+  z-index: 0;
+  background: radial-gradient(
+    circle,
+    rgba(255, 244, 234, 0.72) 0%,
+    rgba(255, 226, 206, 0.42) 34%,
+    rgba(255, 226, 206, 0.12) 56%,
+    transparent 74%
+  );
+  filter: blur(36px);
+}
+
+.wheel-orbit {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.wheel-star {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  animation: wheel-twinkle 4.6s ease-in-out infinite;
+}
+
+.wheel-star--a {
+  width: 18px;
+  height: 18px;
+  top: 16%;
+  left: 14%;
+  color: rgba(255, 244, 234, 0.85);
+}
+
+.wheel-star--b {
+  width: 13px;
+  height: 13px;
+  top: 23%;
+  right: 11%;
+  color: rgba(90, 43, 48, 0.3);
+  animation-delay: 1.5s;
+  animation-duration: 5.2s;
+}
+
+.wheel-star--c {
+  width: 15px;
+  height: 15px;
+  bottom: 18%;
+  right: 13%;
+  color: rgba(255, 244, 234, 0.8);
+  animation-delay: 2.8s;
+  animation-duration: 4.9s;
+}
+
+@keyframes wheel-twinkle {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.08);
+  }
+}
+
+.wheel-active-label {
+  position: absolute;
+  left: calc(41% - 16px);
+  bottom: 10.5%;
+  transform: translateX(-50%);
+  z-index: 4;
+  pointer-events: none;
+  border-radius: 999px;
+  padding: 8px 16px;
+  background: rgba(255, 244, 234, 0.82);
+  border: 1px solid rgba(90, 43, 48, 0.12);
+  box-shadow: 0 8px 22px rgba(90, 43, 48, 0.08);
+  color: var(--cocoa);
+  white-space: nowrap;
+}
+
+.wheel-active-label-inner {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  animation: wheel-label-fade 420ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wheel-active-label strong {
+  font-family: var(--font-unbounded), sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.wheel-active-label span span {
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 12px;
+  font-weight: 800;
+  opacity: 0.72;
+}
+
+@keyframes wheel-label-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
 }
 
 .wheel-items {
@@ -315,14 +423,14 @@ h3,
 
 .wheel-item--previous {
   z-index: 1;
-  opacity: 0.26;
+  opacity: 0.42;
   transform: translate(-50%, -50%) translate3d(var(--wheel-shift-x), calc(-1 * var(--wheel-shift-y)), 0) scale(0.45) rotateX(-14deg);
   filter: blur(0.8px);
 }
 
 .wheel-item--next {
   z-index: 1;
-  opacity: 0.26;
+  opacity: 0.42;
   transform: translate(-50%, -50%) translate3d(var(--wheel-shift-x), var(--wheel-shift-y), 0) scale(0.45) rotateX(14deg);
   filter: blur(0.8px);
 }
@@ -975,6 +1083,30 @@ h3,
   .wheel-item {
     left: 42%;
     width: min(68vw, 310px);
+  }
+
+  .wheel-active-label {
+    left: calc(42% - 16px);
+    bottom: 2%;
+    padding: 7px 14px;
+  }
+
+  .wheel-active-label strong {
+    font-size: 12px;
+  }
+
+  .wheel-star--a {
+    left: 8%;
+    top: 12%;
+  }
+
+  .wheel-star--b {
+    right: 6%;
+  }
+
+  .wheel-star--c {
+    right: 8%;
+    bottom: 14%;
   }
 
   .glow-b {
