@@ -13,9 +13,9 @@ const PROCESS_STEPS: ProcessCardProps[] = [
     number: "01",
     title: "Избери",
     description:
-      "Разгледай нашите десерти и избери предложенията, които най-добре подхождат на твоето заведение.",
-    image: "/images/desserts/medena-torta.png",
-    imageAlt: "Медена торта в прозрачна чашка",
+      "Разгледай нашите десерти и избери предложенията, които най-добре пасват на твоя стил и вкус на твоите клиенти.",
+    image: "/images/desserts/orehova-torta.png",
+    imageAlt: "Орехова торта в прозрачна чашка",
   },
   {
     number: "02",
