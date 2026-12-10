@@ -73,8 +73,12 @@ export default function Navbar() {
           <Link onClick={() => setOpen(false)} href="/#about">
             За нас
           </Link>
-          <Link onClick={() => setOpen(false)} className="pill" href="/#partners">
-            Поръчай
+          <Link
+            onClick={() => setOpen(false)}
+            className="pill"
+            href="/#contact"
+          >
+            Свържи се
           </Link>
         </div>
       </nav>

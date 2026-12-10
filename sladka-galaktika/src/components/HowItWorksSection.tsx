@@ -12,24 +12,21 @@ const PROCESS_STEPS: ProcessCardProps[] = [
   {
     number: "01",
     title: "Избери",
-    description:
-      "Разгледай нашите десерти и избери предложенията, които най-добре пасват на твоя стил и вкус на твоите клиенти.",
+    description: "Разгледай десертите и избери подходящите за твоето заведение.",
     image: "/images/desserts/orehova-torta.png",
     imageAlt: "Орехова торта в прозрачна чашка",
   },
   {
     number: "02",
-    title: "Заяви",
-    description:
-      "Посочи желаните десерти, необходимите количества и датата, за която са ти нужни.",
+    title: "Свържи се",
+    description: "Обади ни се или ни пиши във Viber.",
     image: "/images/desserts/cheesecake.png",
     imageAlt: "Чийзкейк в прозрачна чашка",
   },
   {
     number: "03",
-    title: "Потвърди",
-    description:
-      "Ще се свържем с теб, за да потвърдим поръчката и да уточним подробностите.",
+    title: "Уточняваме",
+    description: "Обсъждаме количествата, сроковете и подробностите.",
     image: "/images/desserts/cherveno-kadife.png",
     imageAlt: "Червено кадифе в прозрачна чашка",
   },
@@ -86,7 +83,7 @@ export default function HowItWorksSection() {
           <h2>Малко сладост за твоя бизнес</h2>
         </div>
         <p className="about-subtitle process-reveal-sub">
-          Приготвяме десерти по предварителна заявка за кафенета и заведения.
+          Разгледай десертите и се свържи с нас, за да обсъдим съвместна работа.
         </p>
         <div className="process-grid">
           {PROCESS_STEPS.map((step) => (

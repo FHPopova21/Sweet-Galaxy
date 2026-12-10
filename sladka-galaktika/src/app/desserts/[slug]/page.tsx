@@ -3,6 +3,8 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import BusinessContactActions from "@/components/BusinessContactActions";
+import { businessContact } from "@/config/business";
 import { desserts } from "@/data/desserts";
 
 export function generateStaticParams() {
@@ -55,9 +57,23 @@ export default async function DessertDetail({
               Алергените и възможните следи от алергени се уточняват с
               производителя.
             </p>
-            <a className="pill" href="tel:+359889526901">
-              Направи запитване
-            </a>
+            <div className="product-contact">
+              {businessContact.phoneDisplay && businessContact.phoneE164 && (
+                <p className="product-phone">
+                  <span>Телефон</span>
+                  <a href={`tel:${businessContact.phoneE164}`}>
+                    {businessContact.phoneDisplay}
+                  </a>
+                </p>
+              )}
+              <BusinessContactActions className="product-contact-actions" />
+              {!businessContact.viberChatUrl && (
+                <p className="contact-viber-note">
+                  Viber контактът ще бъде добавен след потвърждение на бизнес
+                  профила.
+                </p>
+              )}
+            </div>
           </div>
         </div>
       </main>
