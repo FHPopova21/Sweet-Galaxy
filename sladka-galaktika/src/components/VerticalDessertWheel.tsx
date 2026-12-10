@@ -33,7 +33,7 @@ export default function VerticalDessertWheel() {
       if (document.visibilityState === "visible") {
         setStep((prev) => prev + 1);
       }
-    }, 4500);
+    }, 5000);
 
     return () => {
       window.clearInterval(timer);

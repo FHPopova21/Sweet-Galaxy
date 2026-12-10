@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Menu, X } from "lucide-react";
@@ -9,9 +10,17 @@ export default function Navbar() {
 
   return (
     <header className="nav-wrap">
-      <nav className="nav container sticky">
+      <nav className="nav container">
         <Link href="/" className="brand">
-          Сладка Галактика ✦
+          <Image
+            className="brand-logo"
+            src="/images/logo.png"
+            alt="Лого на Сладка Галактика"
+            width={40}
+            height={38}
+            priority
+          />
+          <span>Сладка Галактика ✦</span>
         </Link>
         <button
           className="mobile-toggle"

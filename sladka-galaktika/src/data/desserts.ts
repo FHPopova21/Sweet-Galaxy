@@ -100,18 +100,21 @@ export const desserts: Dessert[] = [
       "масло",
       "шоколад",
     ],
+    image: "/images/desserts/bounty.png",
     category: "Десерти в чашка",
   },
   {
     slug: "mars",
     name: "Марс",
     ingredients: ["шоколадов блат", "карамел", "млечен крем", "шоколад"],
+    image: "/images/desserts/mars.png",
     category: "Десерти в чашка",
   },
   {
     slug: "snickers",
     name: "Сникърс",
     ingredients: ["шоколадов блат", "карамел", "фъстъци", "шоколадов крем"],
+    image: "/images/desserts/snikers.png",
     category: "Десерти в чашка",
   },
   {
@@ -124,6 +127,7 @@ export const desserts: Dessert[] = [
       "бадеми",
       "ванилов крем",
     ],
+    image: "/images/desserts/rafaelo.png",
     category: "Десерти в чашка",
   },
   {
