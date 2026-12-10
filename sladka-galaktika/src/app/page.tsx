@@ -1,18 +1,12 @@
 import Link from "next/link";
-import { cacheLife } from "next/cache";
 import { ArrowUpRight } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
 import ProductCarousel from "@/components/ProductCarousel";
 import HowItWorksSection from "@/components/HowItWorksSection";
+import Footer from "@/components/Footer";
 
-async function getCurrentYear() {
-  "use cache";
-  cacheLife("max");
-  return new Date().getFullYear();
-}
-
-export default async function Home() {
+export default function Home() {
   return (
     <>
       <div id="home" className="top-shell">
@@ -49,12 +43,7 @@ export default async function Home() {
           </div>
         </section>
       </main>
-      <footer className="footer">
-        <div className="container footer-inner">
-          <span>Сладка Галактика ✦</span>
-          <small>© {await getCurrentYear()} · Десерти с внимание</small>
-        </div>
-      </footer>
+      <Footer />
     </>
   );
 }

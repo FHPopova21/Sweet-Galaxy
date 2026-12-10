@@ -2,14 +2,41 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    function updateScrolledState() {
+      setScrolled(window.scrollY > 8);
+    }
+
+    updateScrolledState();
+    window.addEventListener("scroll", updateScrolledState, { passive: true });
+    return () => window.removeEventListener("scroll", updateScrolledState);
+  }, []);
+
+  useEffect(() => {
+    if (!open) return;
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        event.preventDefault();
+        setOpen(false);
+        toggleRef.current?.focus();
+      }
+    }
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [open]);
 
   return (
-    <header className="nav-wrap">
+    <header className={`nav-wrap${scrolled ? " nav-wrap--scrolled" : ""}`}>
       <nav className="nav container">
         <Link href="/" className="brand">
           <Image
@@ -23,14 +50,20 @@ export default function Navbar() {
           <span>Сладка Галактика ✦</span>
         </Link>
         <button
+          ref={toggleRef}
+          type="button"
           className="mobile-toggle"
           aria-label={open ? "Затвори менюто" : "Отвори менюто"}
           aria-expanded={open}
-          onClick={() => setOpen(!open)}
+          aria-controls="primary-navigation"
+          onClick={() => setOpen((prev) => !prev)}
         >
           {open ? <X /> : <Menu />}
         </button>
-        <div className={`nav-links ${open ? "open" : ""}`}>
+        <div
+          id="primary-navigation"
+          className={`nav-links ${open ? "open" : ""}`}
+        >
           <Link onClick={() => setOpen(false)} href="/#home">
             Начало
           </Link>

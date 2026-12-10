@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
 import { desserts } from "@/data/desserts";
 
 export default function DessertsPage() {
@@ -57,6 +58,7 @@ export default function DessertsPage() {
           </section>
         ))}
       </main>
+      <Footer />
     </>
   );
 }

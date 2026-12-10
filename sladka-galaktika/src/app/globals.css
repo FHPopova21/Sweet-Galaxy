@@ -33,6 +33,12 @@ a {
   color: inherit;
 }
 
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--cocoa);
+  outline-offset: 3px;
+}
+
 button {
   font: inherit;
   cursor: pointer;
@@ -84,6 +90,11 @@ h3,
   inset: 0 0 auto;
   z-index: 999;
   background: transparent;
+  transition: background-color 180ms ease;
+}
+
+.nav-wrap--scrolled {
+  background: var(--pink);
 }
 
 .nav {
@@ -720,13 +731,6 @@ h3,
     box-shadow 400ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.process-card:hover {
-  background: var(--cocoa);
-  border-color: var(--cocoa);
-  transform: translateY(-6px);
-  box-shadow: 0 20px 50px rgba(90, 43, 48, 0.18);
-}
-
 .process-card-frame {
   position: relative;
   width: 230px;
@@ -735,10 +739,6 @@ h3,
   border-radius: 24px;
   background: var(--cocoa);
   transition: background-color 400ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.process-card:hover .process-card-frame {
-  background: var(--cream);
 }
 
 .process-card-image {
@@ -756,11 +756,6 @@ h3,
 .process-card-image img {
   user-select: none;
   pointer-events: none;
-}
-
-.process-card:hover .process-card-image {
-  transform: translateY(-14px) rotate(8deg) scale(1.12);
-  filter: drop-shadow(0 22px 28px rgba(24, 9, 11, 0.38));
 }
 
 .process-card-body {
@@ -797,11 +792,6 @@ h3,
   color: var(--cocoa);
   max-width: 268px;
   transition: color 300ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.process-card:hover .process-card-title,
-.process-card:hover .process-card-description {
-  color: var(--cream);
 }
 
 .partners-section {
@@ -860,6 +850,10 @@ h3,
   background: var(--pink);
 }
 
+.inner-nav .nav-wrap {
+  background: var(--pink);
+}
+
 .catalog-page {
   padding: 75px 0 130px;
 }
@@ -890,6 +884,29 @@ h3,
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 22px;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .process-card:hover {
+    background: var(--cocoa);
+    border-color: var(--cocoa);
+    transform: translateY(-6px);
+    box-shadow: 0 20px 50px rgba(90, 43, 48, 0.18);
+  }
+
+  .process-card:hover .process-card-frame {
+    background: var(--cream);
+  }
+
+  .process-card:hover .process-card-image {
+    transform: translateY(-14px) rotate(8deg) scale(1.12);
+    filter: drop-shadow(0 22px 28px rgba(24, 9, 11, 0.38));
+  }
+
+  .process-card:hover .process-card-title,
+  .process-card:hover .process-card-description {
+    color: var(--cream);
+  }
 }
 
 .dessert-card {
@@ -993,11 +1010,11 @@ h3,
     gap: 25px;
   }
 
-  .hero-copy h1 {
+  .hero-copy:not(.hero-copy--wheel) h1 {
     font-size: clamp(40px, 6vw, 68px);
   }
 
-  .hero-copy {
+  .hero-copy:not(.hero-copy--wheel) {
     width: 67%;
   }
 
@@ -1036,10 +1053,15 @@ h3,
     width: calc(100% - 36px);
   }
 
+  .nav-wrap {
+    background: var(--pink);
+  }
+
   .nav {
     height: 76px;
     padding-top: 0;
     align-items: center;
+    gap: 4px;
   }
 
   .top-shell {
@@ -1065,27 +1087,50 @@ h3,
   }
 
   .mobile-toggle {
-    display: block;
+    display: grid;
+    place-items: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    padding: 0;
   }
 
   .nav-links {
-    display: none;
+    display: flex;
     position: absolute;
-    top: 72px;
+    top: 76px;
     left: 18px;
     right: 18px;
     z-index: 30;
-    background: #fff4eaf5;
+    background: var(--cream);
     padding: 20px;
     border-radius: 20px;
     box-shadow: 0 12px 35px #5a2b3030;
     flex-direction: column;
     align-items: stretch;
     gap: 22px;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition:
+      opacity 180ms ease,
+      transform 180ms ease,
+      visibility 0s linear 180ms;
+  }
+
+  .nav-links > a {
+    display: flex;
+    align-items: center;
+    min-height: 44px;
   }
 
   .nav-links.open {
-    display: flex;
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition-delay: 0s;
   }
 
   .nav-links .pill {
@@ -1238,7 +1283,7 @@ h3,
   .showcase-link {
     font-size: 13px;
     width: 220px;
-    min-height: 42px;
+    min-height: 44px;
   }
 
   .showcase-controls {
@@ -1333,6 +1378,12 @@ h3,
   }
 }
 
+@media (min-width: 761px) and (max-width: 850px) {
+  .dessert-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
 @media (max-width: 390px) {
   .vertical-wheel {
     height: 440px;
@@ -1342,6 +1393,13 @@ h3,
 
   .wheel-item {
     width: 72%;
+  }
+}
+
+@media (max-width: 360px) {
+  .hero-copy--wheel h1 {
+    font-size: 34px;
+    letter-spacing: -0.035em;
   }
 }
 
