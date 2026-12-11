@@ -929,10 +929,16 @@ h3,
 }
 
 .catalog-page {
-  padding: 75px 0 130px;
+  padding: 48px 0 110px;
 }
 
-.catalog-page h1,
+.catalog-page h1 {
+  font-size: clamp(38px, 4vw, 54px);
+  line-height: 1.16;
+  margin: 12px 0 14px;
+  letter-spacing: -0.035em;
+}
+
 .product-page h1 {
   font-size: clamp(36px, 4.2vw, 64px);
   line-height: 1.2;
@@ -940,23 +946,36 @@ h3,
 }
 
 .catalog-page > p {
-  max-width: 700px;
-  font-size: 18px;
-  line-height: 1.6;
+  max-width: 590px;
+  color: #76595a;
+  font-size: 17px;
+  line-height: 1.65;
 }
 
 .catalog-section {
-  margin-top: 68px;
+  margin-top: 48px;
 }
 
 .catalog-section h2 {
-  font-size: 29px;
-  margin-bottom: 28px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-size: clamp(22px, 2vw, 27px);
+  line-height: 1.35;
+  margin-bottom: 22px;
+  letter-spacing: -0.025em;
+}
+
+.catalog-section h2::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: linear-gradient(90deg, #ddc9c0, transparent);
 }
 
 .dessert-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 22px;
 }
 
@@ -981,39 +1000,143 @@ h3,
   .process-card:hover .process-card-description {
     color: var(--cream);
   }
+
+  .dessert-card:hover {
+    transform: translateY(-5px);
+    border-color: #dfc5c6;
+    box-shadow: 0 18px 38px rgba(90, 43, 48, 0.13);
+  }
+
+  .dessert-card:hover .dessert-card-image img {
+    transform: scale(1.1);
+  }
 }
 
 .dessert-card {
-  border: 1px solid #5a2b3040;
-  padding: 20px;
-  border-radius: 24px;
-  transition: transform 0.2s;
-  background: #fffaf6;
-}
-
-.dessert-card:hover {
-  transform: translateY(-4px);
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  padding: 12px;
+  overflow: hidden;
+  border: 1px solid #edddd5;
+  border-radius: 26px;
+  background: #fffaf5;
+  box-shadow: 0 10px 28px rgba(90, 43, 48, 0.055);
+  transition:
+    transform 260ms ease,
+    border-color 260ms ease,
+    box-shadow 260ms ease;
 }
 
 .dessert-card-image {
-  height: 230px;
-  border-radius: 16px;
-  background: #f7b8ce;
+  height: 268px;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #f8e5eb 0%, #fff0e7 100%);
   position: relative;
   display: grid;
   place-items: center;
-  color: #5a2b30;
-  font-size: 64px;
+}
+
+.dessert-card:nth-child(3n + 2) .dessert-card-image {
+  background: linear-gradient(145deg, #f7e7df 0%, #fff2e9 100%);
+}
+
+.dessert-card:nth-child(3n) .dessert-card-image {
+  background: linear-gradient(145deg, #f5e8ec 0%, #fdf0e8 100%);
+}
+
+.dessert-card-image img {
+  transform: scale(1.06);
+  transition: transform 400ms ease;
+}
+
+.dessert-card-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: #886b68;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.dessert-card-placeholder-icon {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid #d9bfc2;
+  border-radius: 50%;
+  color: #a77a80;
+  font-size: 22px;
+}
+
+.dessert-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 17px 9px 7px;
+}
+
+.dessert-card-title {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
 }
 
 .dessert-card h3 {
-  font-size: 18px;
-  margin: 17px 0 7px;
+  font-size: 20px;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
 }
 
-.dessert-card span {
-  font-size: 13px;
+.dessert-card-badge {
+  flex: 0 0 auto;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: #f6e5e9;
+  color: #87555b;
+  font-family: var(--font-manrope), sans-serif;
+  font-size: 11px;
   font-weight: 700;
+}
+
+.dessert-card-description {
+  display: -webkit-box;
+  min-height: 1.5em;
+  overflow: hidden;
+  margin-top: 5px;
+  color: #806a67;
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.dessert-card-cta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #efe3dc;
+  color: var(--cocoa);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.dessert-card-cta span {
+  font-size: 18px;
+  transition: transform 200ms ease;
+}
+
+.dessert-card:hover .dessert-card-cta span {
+  transform: translateX(3px);
 }
 
 .product-page {
@@ -1435,29 +1558,35 @@ h3,
   }
 
   .catalog-page {
-    padding-top: 55px;
+    padding-top: 42px;
+    padding-bottom: 80px;
   }
 
   .dessert-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 12px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
   }
 
   .dessert-card {
     padding: 10px;
-    border-radius: 16px;
+    border-radius: 22px;
   }
 
   .dessert-card-image {
-    height: 150px;
+    height: 230px;
+    border-radius: 16px;
   }
 
   .dessert-card h3 {
-    font-size: 13px;
+    font-size: 18px;
   }
 
   .catalog-section h2 {
-    font-size: 21px;
+    font-size: 23px;
+  }
+
+  .catalog-section {
+    margin-top: 38px;
   }
 
   .product-detail {
@@ -1475,7 +1604,17 @@ h3,
 
 }
 
-@media (min-width: 761px) and (max-width: 850px) {
+@media (max-width: 600px) {
+  .dessert-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dessert-card-image {
+    height: 248px;
+  }
+}
+
+@media (min-width: 601px) and (max-width: 900px) {
   .dessert-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -1497,16 +1636,6 @@ h3,
   .hero-copy--wheel h1 {
     font-size: 34px;
     letter-spacing: -0.035em;
-  }
-}
-
-@media (max-width: 400px) {
-  .dessert-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .dessert-card-image {
-    height: 220px;
   }
 }
 

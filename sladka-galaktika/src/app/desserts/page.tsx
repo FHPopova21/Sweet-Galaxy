@@ -41,17 +41,30 @@ export default function DessertsPage() {
                           src={d.image}
                           alt={d.name}
                           fill
-                          sizes="(max-width: 650px) 90vw, 300px"
+                          sizes="(max-width: 600px) 90vw, (max-width: 900px) 44vw, (max-width: 1300px) 30vw, 390px"
                           style={{ objectFit: "contain" }}
                         />
                       ) : (
-                        <span>✦</span>
+                        <div className="dessert-card-placeholder">
+                          <span className="dessert-card-placeholder-icon" aria-hidden="true">
+                            ✦
+                          </span>
+                          <span>Снимка скоро</span>
+                        </div>
                       )}
                     </div>
-                    <h3>{d.name}</h3>
-                    <span>
-                      {d.new ? "Ново предложение" : "Виж съставките"} ↗
-                    </span>
+                    <div className="dessert-card-content">
+                      <div className="dessert-card-title">
+                        <h3>{d.name}</h3>
+                        {d.new && <span className="dessert-card-badge">Ново</span>}
+                      </div>
+                      {d.description && (
+                        <p className="dessert-card-description">{d.description}</p>
+                      )}
+                      <span className="dessert-card-cta">
+                        Разгледай десерта <span aria-hidden="true">→</span>
+                      </span>
+                    </div>
                   </Link>
                 ))}
             </div>
