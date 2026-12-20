@@ -6,7 +6,7 @@ export type Dessert = {
   featured?: boolean;
   new?: boolean;
   category: "Домашни класики" | "Десерти в чашка" | "Нови предложения";
-  description?: string;
+  description: string;
 };
 
 export const desserts: Dessert[] = [
@@ -16,6 +16,7 @@ export const desserts: Dessert[] = [
     image: "/images/desserts/milk-with-rice.png",
     ingredients: ["ориз", "прясно мляко", "захар", "ванилия", "канела"],
     category: "Домашни класики",
+    description: "Ориз, прясно мляко, ванилия и канела.",
   },
   {
     slug: "makaroni-na-furna",
@@ -23,6 +24,7 @@ export const desserts: Dessert[] = [
     image: "/images/desserts/macaroni.png",
     ingredients: ["макарони", "прясно мляко", "яйца", "захар", "сирене"],
     category: "Домашни класики",
+    description: "Макарони, прясно мляко, яйца и сирене.",
   },
   {
     slug: "arabsko-revane",
@@ -30,6 +32,7 @@ export const desserts: Dessert[] = [
     image: "/images/desserts/arabic-revane.png",
     ingredients: ["грис", "яйца", "захар", "кисело мляко", "сироп"],
     category: "Домашни класики",
+    description: "Грис, яйца, кисело мляко и сироп.",
   },
   {
     slug: "biskvitena-torta",
@@ -44,6 +47,7 @@ export const desserts: Dessert[] = [
       "какао",
     ],
     category: "Десерти в чашка",
+    description: "Бисквити, ванилов крем, масло и какао.",
   },
   {
     slug: "cherveno-kadife",
@@ -106,6 +110,7 @@ export const desserts: Dessert[] = [
     ],
     image: "/images/desserts/bounty.png",
     category: "Десерти в чашка",
+    description: "Кокосови стърготини, прясно мляко и шоколад.",
   },
   {
     slug: "mars",
@@ -113,6 +118,7 @@ export const desserts: Dessert[] = [
     ingredients: ["шоколадов блат", "карамел", "млечен крем", "шоколад"],
     image: "/images/desserts/mars.png",
     category: "Десерти в чашка",
+    description: "Шоколадов блат, карамел, млечен крем и шоколад.",
   },
   {
     slug: "snickers",
@@ -120,6 +126,7 @@ export const desserts: Dessert[] = [
     ingredients: ["шоколадов блат", "карамел", "фъстъци", "шоколадов крем"],
     image: "/images/desserts/snikers.png",
     category: "Десерти в чашка",
+    description: "Шоколадов блат, карамел, фъстъци и шоколадов крем.",
   },
   {
     slug: "rafaelo",
@@ -133,6 +140,7 @@ export const desserts: Dessert[] = [
     ],
     image: "/images/desserts/rafaelo.png",
     category: "Десерти в чашка",
+    description: "Кокосови стърготини, бял шоколад, бадеми и ванилов крем.",
   },
   {
     slug: "ferero",
@@ -156,6 +164,7 @@ export const desserts: Dessert[] = [
     image: "/images/desserts/caramel-apple.png",
     category: "Нови предложения",
     new: true,
+    description: "Ново предложение в каталога.",
   },
   {
     slug: "malinovo-bounty",
@@ -163,6 +172,7 @@ export const desserts: Dessert[] = [
     image: "/images/desserts/raspberry-bounty.png",
     category: "Нови предложения",
     new: true,
+    description: "Ново предложение в каталога.",
   },
   {
     slug: "shokoladova-cheresha",
@@ -170,6 +180,7 @@ export const desserts: Dessert[] = [
     image: "/images/desserts/choko-cherry.png",
     category: "Нови предложения",
     new: true,
+    description: "Ново предложение в каталога.",
   },
   {
     slug: "yabalkovo-tiramisu",
@@ -177,6 +188,7 @@ export const desserts: Dessert[] = [
     image: "/images/desserts/apple-tiramisu.png",
     category: "Нови предложения",
     new: true,
+    description: "Ново предложение в каталога.",
   },
 ];
 

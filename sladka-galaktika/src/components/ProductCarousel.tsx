@@ -67,6 +67,7 @@ export default function ProductCarousel() {
       <div className="showcase-content" aria-live="polite">
         <div className="showcase-image">
           <span className="showcase-halo" aria-hidden="true" />
+          <span className="showcase-stars" aria-hidden="true" />
           {SLIDES.map((slide, slideIdx) => {
             const isActive = slideIdx === idx;
             return (
