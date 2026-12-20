@@ -39,7 +39,7 @@ export default function DessertsPage() {
                       {d.image ? (
                         <Image
                           src={d.image}
-                          alt={d.name}
+                          alt={`Десерт ${d.name}`}
                           fill
                           sizes="(max-width: 600px) 90vw, (max-width: 900px) 44vw, (max-width: 1300px) 30vw, 390px"
                           style={{ objectFit: "contain" }}

@@ -13,24 +13,28 @@ export const desserts: Dessert[] = [
   {
     slug: "mlyako-s-oriz",
     name: "Мляко с ориз",
+    image: "/images/desserts/milk-with-rice.png",
     ingredients: ["ориз", "прясно мляко", "захар", "ванилия", "канела"],
     category: "Домашни класики",
   },
   {
     slug: "makaroni-na-furna",
     name: "Макарони на фурна",
+    image: "/images/desserts/macaroni.png",
     ingredients: ["макарони", "прясно мляко", "яйца", "захар", "сирене"],
     category: "Домашни класики",
   },
   {
     slug: "arabsko-revane",
     name: "Арабско реване",
+    image: "/images/desserts/arabic-revane.png",
     ingredients: ["грис", "яйца", "захар", "кисело мляко", "сироп"],
     category: "Домашни класики",
   },
   {
     slug: "biskvitena-torta",
     name: "Бисквитена торта",
+    image: "/images/desserts/biskvitena.png",
     ingredients: [
       "бисквити",
       "прясно мляко",
@@ -149,24 +153,28 @@ export const desserts: Dessert[] = [
   {
     slug: "cheesecake-karamelena-yabalka",
     name: "Чийзкейк карамелена ябълка",
+    image: "/images/desserts/caramel-apple.png",
     category: "Нови предложения",
     new: true,
   },
   {
     slug: "malinovo-bounty",
     name: "Малиново баунти",
+    image: "/images/desserts/raspberry-bounty.png",
     category: "Нови предложения",
     new: true,
   },
   {
     slug: "shokoladova-cheresha",
     name: "Шоколадова череша",
+    image: "/images/desserts/choko-cherry.png",
     category: "Нови предложения",
     new: true,
   },
   {
     slug: "yabalkovo-tiramisu",
     name: "Ябълково тирамису",
+    image: "/images/desserts/apple-tiramisu.png",
     category: "Нови предложения",
     new: true,
   },

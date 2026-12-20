@@ -34,7 +34,7 @@ export default async function DessertDetail({
             {d.image ? (
               <Image
                 src={d.image}
-                alt={d.name}
+                alt={`Десерт ${d.name}`}
                 fill
                 sizes="(max-width: 800px) 90vw, 560px"
                 style={{ objectFit: "contain" }}

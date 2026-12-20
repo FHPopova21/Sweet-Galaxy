@@ -1008,7 +1008,7 @@ h3,
   }
 
   .dessert-card:hover .dessert-card-image img {
-    transform: scale(1.1);
+    transform: scale(1.03);
   }
 }
 
@@ -1048,7 +1048,7 @@ h3,
 }
 
 .dessert-card-image img {
-  transform: scale(1.06);
+  object-fit: contain;
   transition: transform 400ms ease;
 }
 
@@ -1163,6 +1163,11 @@ h3,
   display: grid;
   place-items: center;
   font-size: 80px;
+  overflow: hidden;
+}
+
+.product-photo img {
+  object-fit: contain;
 }
 
 .product-detail p {
