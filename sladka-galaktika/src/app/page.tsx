@@ -6,7 +6,7 @@ import ProductCarousel from "@/components/ProductCarousel";
 import HowItWorksSection from "@/components/HowItWorksSection";
 import Footer from "@/components/Footer";
 import BusinessContactActions from "@/components/BusinessContactActions";
-import { businessContact } from "@/config/business";
+import { businessContact, hasBusinessContact } from "@/config/business";
 
 export default function Home() {
   return (
@@ -40,24 +40,23 @@ export default function Home() {
               </p>
             </div>
             <div className="contact-info">
-              {businessContact.phoneDisplay && businessContact.phoneE164 ? (
-                <p className="contact-phone">
-                  <span>Телефон</span>
-                  <a href={`tel:${businessContact.phoneE164}`}>
-                    {businessContact.phoneDisplay}
-                  </a>
-                </p>
-              ) : (
+              {!hasBusinessContact && process.env.NODE_ENV !== "production" ? (
                 <p className="contact-unavailable">
-                  Телефонният номер ще бъде публикуван след потвърждение.
+                  Контактните данни са временно скрити в preview.
                 </p>
-              )}
-              <BusinessContactActions className="contact-section-actions" />
-              {!businessContact.viberChatUrl && (
-                <p className="contact-viber-note">
-                  Viber контактът ще бъде добавен след потвърждение на бизнес
-                  профила.
-                </p>
+              ) : null}
+              {hasBusinessContact && (
+                <>
+                  {businessContact.phoneDisplay && businessContact.phoneE164 && (
+                    <p className="contact-phone">
+                      <span>Телефон</span>
+                      <a href={`tel:${businessContact.phoneE164}`}>
+                        {businessContact.phoneDisplay}
+                      </a>
+                    </p>
+                  )}
+                  <BusinessContactActions className="contact-section-actions" />
+                </>
               )}
             </div>
           </div>

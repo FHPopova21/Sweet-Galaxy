@@ -5,6 +5,8 @@ export default function BusinessContactActions({
 }: {
   className?: string;
 }) {
+  if (!businessContact.phoneE164 && !businessContact.viberChatUrl) return null;
+
   return (
     <div className={`business-contact-actions ${className}`.trim()}>
       {businessContact.phoneE164 && (

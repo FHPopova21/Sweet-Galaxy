@@ -1,6 +1,6 @@
 import { cacheLife } from "next/cache";
 import Link from "next/link";
-import { businessContact } from "@/config/business";
+import { businessContact, hasBusinessContact } from "@/config/business";
 
 async function getCurrentYear() {
   "use cache";
@@ -16,7 +16,7 @@ export default async function Footer() {
       <div className="container footer-inner">
         <span>Сладка Галактика ✦</span>
         <div className="footer-contact">
-          <Link href="/#contact">Контакти</Link>
+          {hasBusinessContact && <Link href="/#contact">Контакти</Link>}
           {businessContact.phoneDisplay && businessContact.phoneE164 && (
             <a href={`tel:${businessContact.phoneE164}`}>
               {businessContact.phoneDisplay}
@@ -30,9 +30,7 @@ export default async function Footer() {
             >
               Viber
             </a>
-          ) : (
-            <span>Viber контактът предстои да бъде потвърден</span>
-          )}
+          ) : null}
         </div>
         <small>© {year} · Десерти с внимание</small>
       </div>

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
+import { hasBusinessContact } from "@/config/business";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -73,13 +74,13 @@ export default function Navbar() {
           <Link onClick={() => setOpen(false)} href="/#about">
             За нас
           </Link>
-          <Link
+          {hasBusinessContact && <Link
             onClick={() => setOpen(false)}
             className="pill"
             href="/#contact"
           >
             Свържи се
-          </Link>
+          </Link>}
         </div>
       </nav>
     </header>

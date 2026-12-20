@@ -5,7 +5,11 @@ type BusinessContactConfig = {
 };
 
 export const businessContact: BusinessContactConfig = {
-  phoneDisplay: "+359 889 526 901",
-  phoneE164: "+359889526901",
+  phoneDisplay: null,
+  phoneE164: null,
   viberChatUrl: null,
 };
+
+export const hasBusinessContact = Boolean(
+  businessContact.phoneDisplay && businessContact.phoneE164,
+) || Boolean(businessContact.viberChatUrl);

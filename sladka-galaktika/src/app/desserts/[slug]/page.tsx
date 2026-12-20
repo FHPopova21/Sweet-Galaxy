@@ -4,7 +4,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BusinessContactActions from "@/components/BusinessContactActions";
-import { businessContact } from "@/config/business";
+import { businessContact, hasBusinessContact } from "@/config/business";
 import { desserts } from "@/data/desserts";
 
 export function generateStaticParams() {
@@ -57,23 +57,19 @@ export default async function DessertDetail({
               Алергените и възможните следи от алергени се уточняват с
               производителя.
             </p>
-            <div className="product-contact">
-              {businessContact.phoneDisplay && businessContact.phoneE164 && (
-                <p className="product-phone">
-                  <span>Телефон</span>
-                  <a href={`tel:${businessContact.phoneE164}`}>
-                    {businessContact.phoneDisplay}
-                  </a>
-                </p>
-              )}
-              <BusinessContactActions className="product-contact-actions" />
-              {!businessContact.viberChatUrl && (
-                <p className="contact-viber-note">
-                  Viber контактът ще бъде добавен след потвърждение на бизнес
-                  профила.
-                </p>
-              )}
-            </div>
+            {hasBusinessContact && (
+              <div className="product-contact">
+                {businessContact.phoneDisplay && businessContact.phoneE164 && (
+                  <p className="product-phone">
+                    <span>Телефон</span>
+                    <a href={`tel:${businessContact.phoneE164}`}>
+                      {businessContact.phoneDisplay}
+                    </a>
+                  </p>
+                )}
+                <BusinessContactActions className="product-contact-actions" />
+              </div>
+            )}
           </div>
         </div>
       </main>
