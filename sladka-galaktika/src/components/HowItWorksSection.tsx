@@ -47,26 +47,26 @@ export default function HowItWorksSection() {
 
       gsap.from(".process-reveal-title", {
         opacity: 0,
-        y: 32,
-        duration: 0.7,
+        y: 18,
+        duration: 0.68,
         ease: "power3.out",
         scrollTrigger: trigger,
       });
 
       gsap.from(".process-reveal-sub", {
         opacity: 0,
-        y: 28,
-        duration: 0.7,
-        delay: 0.12,
+        y: 16,
+        duration: 0.68,
+        delay: 0.1,
         ease: "power3.out",
         scrollTrigger: trigger,
       });
 
       gsap.from(".process-card-reveal", {
         opacity: 0,
-        y: 40,
-        duration: 0.7,
-        stagger: 0.15,
+        y: 18,
+        duration: 0.68,
+        stagger: 0.12,
         ease: "power3.out",
         clearProps: "transform",
         scrollTrigger: trigger,
@@ -76,7 +76,7 @@ export default function HowItWorksSection() {
   );
 
   return (
-    <section id="about" className="about-section" ref={sectionRef}>
+    <section id="for-business" className="about-section" ref={sectionRef}>
       <div className="container">
         <div className="process-reveal-title">
           <span className="eyebrow">✦ ЗА НАШИТЕ ПАРТНЬОРИ</span>

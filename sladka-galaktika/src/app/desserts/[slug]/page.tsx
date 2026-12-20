@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
@@ -11,7 +12,33 @@ export function generateStaticParams() {
   return desserts.map((d) => ({ slug: d.slug }));
 }
 
-export default async function DessertDetail({
+export default function DessertDetail({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}) {
+  return (
+    <>
+      <div className="inner-nav">
+        <Navbar />
+      </div>
+      <Suspense
+        fallback={
+          <main className="container product-page">
+            <Link href="/desserts" className="back-link">
+              ← Всички десерти
+            </Link>
+          </main>
+        }
+      >
+        <DessertContent params={params} />
+      </Suspense>
+      <Footer />
+    </>
+  );
+}
+
+async function DessertContent({
   params,
 }: {
   params: Promise<{ slug: string }>;
@@ -21,10 +48,6 @@ export default async function DessertDetail({
   if (!d) notFound();
 
   return (
-    <>
-      <div className="inner-nav">
-        <Navbar />
-      </div>
       <main className="container product-page">
         <Link href="/desserts" className="back-link">
           ← Всички десерти
@@ -73,7 +96,5 @@ export default async function DessertDetail({
           </div>
         </div>
       </main>
-      <Footer />
-    </>
   );
 }
